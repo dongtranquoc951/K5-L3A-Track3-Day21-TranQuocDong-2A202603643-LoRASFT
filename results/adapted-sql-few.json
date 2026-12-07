@@ -1,0 +1,220 @@
+{
+ "contract": "sql",
+ "mode": "few",
+ "model": "Qwen/Qwen3-0.6B + /content/lab21/adapters/n21-lora",
+ "backend": "hf",
+ "label": "live",
+ "k": 3,
+ "temperature": 0.7,
+ "n_tasks": 5,
+ "task_ids": [
+  "B-0005",
+  "B-0008",
+  "B-0020",
+  "B-0026",
+  "B-0038"
+ ],
+ "pass1": 0.4667,
+ "pass_k": 0.4,
+ "format": 1.0,
+ "prompt_tokens_per_call": 471,
+ "tokens_per_solved": 1096,
+ "wall_s": 7.2,
+ "per_task": {
+  "B-0005": 0,
+  "B-0008": 3,
+  "B-0020": 0,
+  "B-0026": 1,
+  "B-0038": 3
+ },
+ "failures": [
+  [
+   "kết quả lệch (0 vs 3 dòng)",
+   3
+  ],
+  [
+   "kết quả lệch (30 vs 3 dòng)",
+   3
+  ],
+  [
+   "kết quả lệch (1 vs 1 dòng)",
+   2
+  ]
+ ],
+ "demo_task_ids": [
+  "B-0235",
+  "B-0254",
+  "B-0433",
+  "B-0303"
+ ],
+ "trials": [
+  {
+   "task_id": "B-0005",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 477,
+   "completion_tokens": 60,
+   "ok": false,
+   "reason": "kết quả lệch (0 vs 3 dòng)"
+  },
+  {
+   "task_id": "B-0005",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 477,
+   "completion_tokens": 57,
+   "ok": false,
+   "reason": "kết quả lệch (0 vs 3 dòng)"
+  },
+  {
+   "task_id": "B-0005",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 477,
+   "completion_tokens": 53,
+   "ok": false,
+   "reason": "kết quả lệch (0 vs 3 dòng)"
+  },
+  {
+   "task_id": "B-0008",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 51,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0008",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 47,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0008",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 51,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0020",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 41,
+   "ok": false,
+   "reason": "kết quả lệch (30 vs 3 dòng)"
+  },
+  {
+   "task_id": "B-0020",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 40,
+   "ok": false,
+   "reason": "kết quả lệch (30 vs 3 dòng)"
+  },
+  {
+   "task_id": "B-0020",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 471,
+   "completion_tokens": 39,
+   "ok": false,
+   "reason": "kết quả lệch (30 vs 3 dòng)"
+  },
+  {
+   "task_id": "B-0026",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 469,
+   "completion_tokens": 25,
+   "ok": false,
+   "reason": "kết quả lệch (1 vs 1 dòng)"
+  },
+  {
+   "task_id": "B-0026",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 469,
+   "completion_tokens": 25,
+   "ok": false,
+   "reason": "kết quả lệch (1 vs 1 dòng)"
+  },
+  {
+   "task_id": "B-0026",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 469,
+   "completion_tokens": 31,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0038",
+   "trial": 0,
+   "turns": 1,
+   "prompt_tokens": 466,
+   "completion_tokens": 30,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0038",
+   "trial": 1,
+   "turns": 1,
+   "prompt_tokens": 466,
+   "completion_tokens": 30,
+   "ok": true,
+   "reason": "kết quả khớp"
+  },
+  {
+   "task_id": "B-0038",
+   "trial": 2,
+   "turns": 1,
+   "prompt_tokens": 466,
+   "completion_tokens": 30,
+   "ok": true,
+   "reason": "kết quả khớp"
+  }
+ ],
+ "samples": [
+  {
+   "task_id": "B-0005",
+   "user": "Những xe lạnh nào đang rảnh ở DN1 với tải trọng từ 2000 kg trở lên?",
+   "verdict": {
+    "ok": false,
+    "reason": "kết quả lệch (0 vs 3 dòng)"
+   },
+   "episode": "```sql\nSELECT vehicles.id, vehicles.type, vehicles.capacity_kg, hubs.city\nFROM vehicles\nJOIN hubs ON vehicles.hub = hubs.code\nWHERE vehicles.capacity_kg >= 2000 AND hubs.city = 'ĐN1' AND vehicles.status = 'available';\n```"
+  },
+  {
+   "task_id": "B-0008",
+   "user": "Top 3 khách hàng có nhiều lô nhất (tên và số lô).",
+   "verdict": {
+    "ok": true,
+    "reason": "kết quả khớp"
+   },
+   "episode": "```sql\nSELECT c.name, COUNT(s.id) AS count_of_shipments\nFROM customers c\nJOIN shipments s ON c.id = s.customer_id\nGROUP BY c.name\nORDER BY count_of_shipments DESC\nLIMIT 3;\n```"
+  },
+  {
+   "task_id": "B-0020",
+   "user": "3 khách nào gửi nhiều lô nhất? Cho tên và số lượng, giảm dần.",
+   "verdict": {
+    "ok": false,
+    "reason": "kết quả lệch (30 vs 3 dòng)"
+   },
+   "episode": "```sql\nSELECT c.name, COUNT(s.id) AS count\nFROM customers c\nJOIN shipments s ON c.id = s.customer_id\nGROUP BY c.id\nORDER BY count DESC;\n```"
+  }
+ ],
+ "name": "adapted-sql-few",
+ "adapter": "adapters/n21-lora",
+ "adapter_origin": "student",
+ "evaluation": "live"
+}
